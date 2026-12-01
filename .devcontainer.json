@@ -1,0 +1,14 @@
+{
+    "name": "dev",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    
+    "mounts": [
+        "source=${localEnv:HOME}/.gitconfig,target=/root/.gitconfig,type=bind,readonly"
+    ],
+
+    "workspaceMount": "source=${localWorkspaceFolder},target=/app,type=bind",
+    "workspaceFolder": "/app",
+    "postCreateCommand": "cp /tmp/host.gitconfig ~/.gitconfig && git config --global --add safe.directory ${containerWorkspaceFolder} && pre-commit install"
+}

@@ -6,7 +6,7 @@ include(FetchContent)
 
 # Allow clangd to be used
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-set(CMAKE_CONFIGURATION_TYPES "Debug;Release;DebugASAN;DebugTSAN"
+set(CMAKE_CONFIGURATION_TYPES "Debug;Release;DebugASAN;DebugTSAN;RelWithInfo"
     CACHE STRING
     "List of available configuration types"
     FORCE)

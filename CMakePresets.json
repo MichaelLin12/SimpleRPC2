@@ -1,0 +1,37 @@
+{
+  "version": 8,
+  "configurePresets": [
+    {
+      "name": "default",
+      "displayName":"SimpleRPC",
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "FETCHCONTENT_TRY_FIND_PACKAGE_MODE": "ALWAYS",
+        "CMAKE_CXX_COMPILER_LAUNCHER": "ccache"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "default",
+      "configuration": "Debug"
+    },
+    {
+      "name": "release",
+      "configurePreset": "default",
+      "configuration": "Release"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "default",
+      "configuration": "DebugASAN"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "default",
+      "configuration": "DebugTSAN"
+    }
+  ]
+}

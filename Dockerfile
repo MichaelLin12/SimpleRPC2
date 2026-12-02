@@ -21,7 +21,7 @@ RUN apt-get update \
         clang-tidy \
         ccache \
         pipx \
-    && rm -rf /var/lib/apt/lists/*
+        mold
 
 
 ENV PIPX_HOME=/opt/pipx \

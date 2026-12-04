@@ -36,10 +36,10 @@ set(SIMPLERPC_COMMON_WARNINGS
     -Wnon-virtual-dtor 
     -Wold-style-cast
     -Wformat=2)
-set(SIMPLERPC_DEBUG "-g -O0")
-set(SIMPLERPC_RELEASE "-O3 -march=native -fno-omit-frame-pointer")
-set(SIMPLERPC_ASAN "-fsanitize=address,undefined -fno-optimize-sibling-calls")
-set(SIMPLERPC_TSAN "-fsanitize=thread")
+set(SIMPLERPC_DEBUG -g -O0)
+set(SIMPLERPC_RELEASE -O3 -march=native -fno-omit-frame-pointer)
+set(SIMPLERPC_ASAN -fsanitize=address,undefined -fno-optimize-sibling-calls)
+set(SIMPLERPC_TSAN -fsanitize=thread)
 
 
 # Increase Configuration and Build Speed
@@ -125,3 +125,5 @@ target_link_options(simplerpc_private INTERFACE
 target_precompile_headers(simplerpc_private INTERFACE
     ${SIMPLERPC_PCH}
 )
+
+add_subdirectory(src)

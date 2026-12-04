@@ -10,5 +10,22 @@
 
     "workspaceMount": "source=${localWorkspaceFolder},target=/app,type=bind",
     "workspaceFolder": "/app",
-    "postCreateCommand": "cp /tmp/host.gitconfig ~/.gitconfig && git config --global --add safe.directory ${containerWorkspaceFolder} && pre-commit install"
+    "postCreateCommand": "cp /tmp/host.gitconfig ~/.gitconfig && git config --global --add safe.directory ${containerWorkspaceFolder} && pre-commit install",
+
+    "customizations": {
+    "vscode": {
+        "extensions": [
+            "llvm-vs-code-extensions.vscode-clangd",
+            "ms-python.vscode-python-envs",
+            "ms-python.debugpy",
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-vscode.cmake-tools"
+        ],
+        "settings": {
+            "clangd.path": "/usr/bin/clangd",
+            "C_Cpp.intelliSenseEngine": "disabled"
+        }
+    }
+}
 }

@@ -23,6 +23,7 @@ clang-tidy
 ccache
 pipx
 mold
+doxygen
 ```
 
 Within our `.devcontainer.json` file, we ensure the hosts `.gitconfig` file exists via

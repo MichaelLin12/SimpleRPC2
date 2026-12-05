@@ -21,8 +21,11 @@ RUN apt-get update \
         clang-tidy \
         ccache \
         pipx \
-        mold
-
+        mold \
+        doxygen \
+        llvm \
+        llvm-dev \ 
+        graphviz
 
 ENV PIPX_HOME=/opt/pipx \
     PIPX_BIN_DIR=/usr/local/bin

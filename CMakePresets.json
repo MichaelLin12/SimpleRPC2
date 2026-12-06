@@ -17,7 +17,8 @@
     {
       "name": "debug",
       "configurePreset": "default",
-      "configuration": "Debug"
+      "configuration": "Debug",
+      "verbose":true
     },
     {
       "name": "release",
@@ -27,12 +28,14 @@
     {
       "name": "asan",
       "configurePreset": "default",
-      "configuration": "DebugASAN"
+      "configuration": "DebugASAN",
+      "verbose":true
     },
     {
       "name": "tsan",
       "configurePreset": "default",
-      "configuration": "DebugTSAN"
+      "configuration": "DebugTSAN",
+      "verbose":true
     }
   ]
 }

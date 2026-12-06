@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.28)
 project(SimpleRPC VERSION 1.0 DESCRIPTION "RPC framework" LANGUAGES CXX)
 
 include(cmake/Doxygen.cmake)

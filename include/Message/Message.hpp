@@ -43,14 +43,16 @@ public:
      * @brief Constructs a message from a preallocated buffer.
      * @post message size equals buffer size
      * @param buffer preallocated buffer of bytes
+     * @pre size >= buffer.size()
      */
     explicit Message(std::span<std::byte> buffer);
 
     /**
      * @brief Constructs a message from a preallocated buffer.
      * @param buffer preallocated buffer of bytes
-     * @param size message size
+     * @param size message size(header + payload)
      * @pre size <= buffer.size()
+     * @pre size >= buffer.size()
      */
     explicit Message(std::span<std::byte> buffer, std::size_t size);
 
@@ -78,14 +80,14 @@ public:
      * @return Reference to this message.
      * @post Both messages reference the same underlying buffer.
      */
-    auto operator=(const Message& other) -> Message&;
+    auto operator=(const Message& other) -> Message& = default;
 
     /**
      * @brief Move assigns a message.
      * @param other Message to move.
      * @return Reference to this message.
      */
-    auto operator=(Message&& other) noexcept -> Message&;
+    auto operator=(Message&& other) noexcept -> Message& = default;
 
     auto begin() const noexcept -> iterator;
     auto end() const noexcept -> iterator;
@@ -94,6 +96,7 @@ public:
     auto cend() const noexcept -> const_iterator;
 
     /**
+     * @brief returns the size of the header + payload
      * @return size of the message
      */
     [[nodiscard]] auto size() const noexcept -> size_type;

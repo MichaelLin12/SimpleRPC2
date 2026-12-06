@@ -23,6 +23,3 @@ else()
     message(STATUS "Using default linker")
 endif()
 
-target_precompile_headers(simplerpc_private INTERFACE
-    ${SIMPLERPC_PCH}
-)

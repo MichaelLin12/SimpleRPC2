@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Install Dependecies
-        run: apt install clang curl gcc git neovim vim python3 cmake ninja-build clangd clang-format clang-tidy ccache pipx mold doxygen llvm llvm-dev graphviz
+        run: apt-get install clang curl gcc git neovim vim python3 cmake ninja-build clangd clang-format clang-tidy ccache pipx mold doxygen llvm llvm-dev graphviz
       - name: Configure Project
         run: cmake -B build -S . --preset default --fresh
       - name: Build Release

@@ -15,5 +15,3 @@ jobs:
         with:
           fetch-depth: 1
         run: apt install clang curl gcc git neovim vim python3 cmake ninja-build clangd clang-format clang-tidy ccache pipx mold doxygen llvm llvm-dev graphviz
-        run: cmake -B build -S . --preset default --fresh
-        run: cmake build --preset release

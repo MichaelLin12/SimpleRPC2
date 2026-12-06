@@ -19,4 +19,4 @@ jobs:
       - name: Configure Project
         run: cmake -B build -S . --preset default --fresh
       - name: Build Release
-        run: cmake build --preset release
+        run: cmake --build --preset release

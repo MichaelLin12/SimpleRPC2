@@ -9,7 +9,6 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         clang \
         curl \
-        gcc \
         git \
         neovim \
         vim \
@@ -26,9 +25,6 @@ RUN apt-get update \
         llvm \
         llvm-dev \ 
         graphviz \
-        g++ \
-        make \
-        gdb \
         build-essential
 
 RUN apt-get update && \

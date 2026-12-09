@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 project(SimpleRPC VERSION 1.0 DESCRIPTION "RPC framework" LANGUAGES CXX)
+enable_testing()
 
 include(cmake/Doxygen.cmake)
 include(cmake/Dependencies.cmake)
@@ -15,13 +16,16 @@ set(CMAKE_CONFIGURATION_TYPES "Debug;Release;DebugASAN;DebugTSAN;RelWithInfo"
 
 
 
-set(SIMPLERPC_INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/include")
+set(SIMPLERPC_INCLUDE_DIRECTORIES 
+    "${PROJECT_SOURCE_DIR}/include" 
+    "${CMAKE_SOURCE_DIR}/googletest/include" 
+    "${CMAKE_SOURCE_DIR}/googlemock/include")
 set(SIMPLERPC_COMMON_FEATURES "cxx_std_23")
 set(SIMPLERPC_COMMON_WARNINGS 
     -Wall 
     -Wextra 
     -Wpedantic 
-    -Wshadow 
+    -Wno-shadow 
     -Wconversion 
     -Wsign-conversion 
     -Wnon-virtual-dtor 
@@ -62,6 +66,10 @@ target_compile_features(simplerpc_public INTERFACE
     ${SIMPLERPC_COMMON_FEATURES}
 )
 
+target_compile_options(simplerpc_public INTERFACE 
+    ${SIMPLERPC_COMMON_WARNINGS}
+)
+
 target_compile_options(simplerpc_private INTERFACE
     "$<$<CONFIG:Debug>:${SIMPLERPC_DEBUG}>"
     "$<$<CONFIG:Release>:${SIMPLERPC_RELEASE}>"
@@ -86,3 +94,4 @@ target_precompile_headers(simplerpc_private INTERFACE
 )
 
 add_subdirectory(src)
+add_subdirectory(tests)

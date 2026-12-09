@@ -13,8 +13,6 @@ if(Doxygen_FOUND)
 
     doxygen_add_docs(docs
         "${PROJECT_SOURCE_DIR}/include"
-        "${PROJECT_SOURCE_DIR}/src"
-        "${PROJECT_SOURCE_DIR}/docs"
         COMMENT "Generating SimpleRPC documentation"
     )
 else()

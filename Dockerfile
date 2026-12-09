@@ -25,7 +25,18 @@ RUN apt-get update \
         doxygen \
         llvm \
         llvm-dev \ 
-        graphviz
+        graphviz \
+        g++ \
+        make \
+        gdb \
+        build-essential
+
+RUN apt-get update && \
+    apt-get install -y software-properties-common && \
+    add-apt-repository -y ppa:ubuntu-toolchain-r/test && \
+    apt-get update && \
+    apt-get install -y gcc-16 g++-16
+
 
 ENV PIPX_HOME=/opt/pipx \
     PIPX_BIN_DIR=/usr/local/bin

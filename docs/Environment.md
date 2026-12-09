@@ -24,6 +24,13 @@ ccache
 pipx
 mold
 doxygen
+llvm
+llvm-dev 
+graphviz
+g++
+make
+gdb
+build-essential
 ```
 
 Within our `.devcontainer.json` file, we ensure the hosts `.gitconfig` file exists via

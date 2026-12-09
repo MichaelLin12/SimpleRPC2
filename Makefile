@@ -19,3 +19,6 @@ docs:
 
 test: build-debug
 	cd build/tests && ctest && cd ../..
+
+benchmark: build-release
+	./build/benchmarks/Release/bench

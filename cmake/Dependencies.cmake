@@ -1,6 +1,10 @@
 include(FetchContent)
 
 # Install Libraries and Packages
+
+set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+
 FetchContent_Declare(
   googletest
   GIT_REPOSITORY https://github.com/google/googletest
@@ -9,7 +13,7 @@ FetchContent_Declare(
 )
 
 FetchContent_Declare(
-  benchmark
+  googlebenchmark
   GIT_REPOSITORY https://github.com/google/benchmark
   GIT_TAG        v1.10.0
   GIT_SHALLOW    TRUE
@@ -25,4 +29,4 @@ FetchContent_Declare(
 )
 
 
-FetchContent_MakeAvailable(googletest benchmark spdlog)
+FetchContent_MakeAvailable(googletest googlebenchmark spdlog)

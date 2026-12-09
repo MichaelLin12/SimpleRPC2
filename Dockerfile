@@ -15,9 +15,9 @@ RUN apt-get update \
         python3 \
         cmake \
         ninja-build \
-        clangd \
-        clang-format \
-        clang-tidy \
+        clangd-20 \
+        clang-format-20 \
+        clang-tidy-20 \
         ccache \
         pipx \
         mold \

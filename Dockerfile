@@ -23,7 +23,7 @@ RUN apt-get update \
         mold \
         doxygen \
         llvm \
-        llvm-dev \ 
+        llvm-dev \
         graphviz \
         build-essential
 
@@ -33,6 +33,7 @@ RUN apt-get update && \
     apt-get update && \
     apt-get install -y gcc-16 g++-16
 
+RUN git config --system --add safe.directory /app
 
 ENV PIPX_HOME=/opt/pipx \
     PIPX_BIN_DIR=/usr/local/bin

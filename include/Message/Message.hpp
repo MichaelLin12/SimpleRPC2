@@ -16,15 +16,12 @@ static_assert(std::endian::native == std::endian::little,
  * initiation through std::start_lifetime_as.
  *
  * @warning The underlying buffer must outlive this object.
- * @warning The caller is responsible for ensuring that storage
- * used for typed object access satisfies the alignment
- * requirements of the corresponding object types.
  *
  * @note Assumes a little-endian execution environment.
  * @note Typed object representations must be ABI-compatible
  * between communicating endpoints.
  * @see std::span
- * @see std::start_lifetime_as
+ * @see std::memcpy
  */
 class Message : public std::ranges::view_interface<Message>
 {

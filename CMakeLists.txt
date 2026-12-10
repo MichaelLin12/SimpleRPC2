@@ -15,7 +15,9 @@ set(CMAKE_CONFIGURATION_TYPES "Debug;Release;DebugASAN;DebugTSAN;RelWithInfo"
     FORCE)
 
 
-
+set(SIMPLERPC_MACROS
+    NDEBUG
+)
 set(SIMPLERPC_INCLUDE_DIRECTORIES 
     "${PROJECT_SOURCE_DIR}/include" 
     "${CMAKE_SOURCE_DIR}/googletest/include" 
@@ -62,6 +64,9 @@ add_library(simplerpc_sanitizers INTERFACE)
 target_include_directories(simplerpc_public INTERFACE 
     ${SIMPLERPC_INCLUDE_DIRECTORIES}
 )
+
+target_compile_definitions(simplerpc_public INTERFACE "$<$<CONFIG:Release>:${SIMPLERPC_MACROS}>")
+
 target_compile_features(simplerpc_public INTERFACE 
     ${SIMPLERPC_COMMON_FEATURES}
 )

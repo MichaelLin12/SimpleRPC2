@@ -21,4 +21,4 @@ test: build-debug
 	cd build/tests && ctest && cd ../..
 
 benchmark: build-release
-	./build/benchmarks/Release/bench
+	./build/benchmarks/Release/bench --benchmark_repetitions=20 --benchmark_report_aggregates_only=true

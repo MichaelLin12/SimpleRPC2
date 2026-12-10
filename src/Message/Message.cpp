@@ -35,7 +35,9 @@ auto Message::cend() const noexcept -> const_iterator
 
 [[nodiscard]] auto Message::size() const noexcept -> size_type
 {
-    return *std::start_lifetime_as<size_type>(buffer.data());
+    size_type buff{};
+    std::memcpy(&buff, buffer.data(), sizeof(size_type));
+    return buff;
 }
 
 [[nodiscard]] auto Message::data() const noexcept -> pointer

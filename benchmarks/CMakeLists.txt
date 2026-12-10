@@ -1,4 +1,4 @@
-add_executable(bench main.cpp)
+add_executable(bench bm_message.cpp)
 
 target_link_libraries(bench 
     PUBLIC

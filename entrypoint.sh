@@ -12,8 +12,21 @@ function check_precommit(){
     return 0;
 }
 
+function check_go(){
+    if [[ ! -d "/usr/local/go" ]]; then
+        echo "Go programming language is not installed" >&2 && return 1
+    fi
+
+    return 0
+}
+
 function install_precommit(){
     pre-commit install
+    return 0
+}
+
+function setup_go(){
+    export PATH=$PATH:/usr/local/go/bin && export PATH="$PATH:$(go env GOPATH)/bin" 
     return 0
 }
 

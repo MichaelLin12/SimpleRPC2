@@ -27,6 +27,9 @@ RUN apt-get update \
         graphviz \
         build-essential
 
+RUN curl -k -L -o go1.27.5.linux-amd64.tar.gz https://go.dev/dl/go1.27.5.linux-amd64.tar.gz && tar -C /usr/local -xzf go1.27.5.linux-amd64.tar.gz
+        
+
 RUN apt-get update && \
     apt-get install -y software-properties-common && \
     add-apt-repository -y ppa:ubuntu-toolchain-r/test && \

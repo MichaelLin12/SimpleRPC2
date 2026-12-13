@@ -1,19 +1,21 @@
 #include "Message/Message.hpp"
 #include <cassert>
 #include <cstring>
-#include <memory>
+#include <limits>
 
 Message::Message(std::span<std::byte> buffer) : buffer{buffer}
 {
     assert(buffer.size() >= sizeof(size_type));
-    const auto tmp = buffer.size();
+    assert(buffer.size() <= std::numeric_limits<wire_size_type>::max());
+    const auto tmp = static_cast<wire_size_type>(buffer.size());
     std::memcpy(this->buffer.data(), std::addressof(tmp), sizeof(tmp));
 }
 
-Message::Message(std::span<std::byte> buffer, std::size_t size) : buffer{buffer}
+Message::Message(std::span<std::byte> buffer, wire_size_type size)
+    : buffer{buffer}
 {
-    assert(size >= sizeof(size_type));
-    assert(size <= buffer.size());
+    assert(size >= sizeof(wire_size_type));
+    assert(static_cast<wire_size_type>(size) <= buffer.size());
     std::memcpy(this->buffer.data(), std::addressof(size), sizeof(size));
 }
 
@@ -35,9 +37,9 @@ auto Message::cend() const noexcept -> const_iterator
 
 [[nodiscard]] auto Message::size() const noexcept -> size_type
 {
-    size_type buff{};
-    std::memcpy(&buff, buffer.data(), sizeof(size_type));
-    return buff;
+    wire_size_type buff{};
+    std::memcpy(&buff, buffer.data(), sizeof(buff));
+    return static_cast<size_type>(buff);
 }
 
 [[nodiscard]] auto Message::data() const noexcept -> pointer

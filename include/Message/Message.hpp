@@ -1,6 +1,7 @@
 #pragma once
 #include <bit>
 #include <cstddef>
+#include <cstdint>
 #include <ranges>
 #include <span>
 
@@ -20,6 +21,7 @@ static_assert(std::endian::native == std::endian::little,
  * @note Assumes a little-endian execution environment.
  * @note Typed object representations must be ABI-compatible
  * between communicating endpoints.
+ * @note buffer sizes must be less than or equal to 2^16
  * @see std::span
  * @see std::memcpy
  */
@@ -35,6 +37,7 @@ public:
     using const_pointer = std::span<std::byte>::const_pointer;
     using iterator = std::span<std::byte>::iterator;
     using const_iterator = std::span<std::byte>::const_iterator;
+    using wire_size_type = std::uint16_t;
 
     /**
      * @brief Constructs a message from a preallocated buffer.
@@ -51,7 +54,7 @@ public:
      * @pre size <= buffer.size()
      * @pre size >= buffer.size()
      */
-    explicit Message(std::span<std::byte> buffer, std::size_t size);
+    explicit Message(std::span<std::byte> buffer, wire_size_type size);
 
     /**
      * @brief Copy constructs a message.

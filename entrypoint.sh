@@ -34,4 +34,8 @@ if check_precommit; then
     install_precommit
 fi
 
+if check_go; then
+    setup_go
+fi
+
 exec "$@"

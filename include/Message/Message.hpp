@@ -37,7 +37,6 @@ public:
     using const_pointer = std::span<std::byte>::const_pointer;
     using iterator = std::span<std::byte>::iterator;
     using const_iterator = std::span<std::byte>::const_iterator;
-    using wire_size_type = std::uint16_t;
 
     /**
      * @brief Constructs a message from a preallocated buffer.
@@ -54,7 +53,7 @@ public:
      * @pre size <= buffer.size()
      * @pre size >= buffer.size()
      */
-    explicit Message(std::span<std::byte> buffer, wire_size_type size);
+    explicit Message(std::span<std::byte> buffer, size_type size);
 
     /**
      * @brief Copy constructs a message.

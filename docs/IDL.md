@@ -53,11 +53,8 @@ Within SimpleRPC2, a `Msg` is the atomic unit to which all other functionality i
 
 **To keep things simple, the IDL does not support structs containing structs**
 
-## RPC Protocol
 
-An RPC function accepts a single `Msg` argument of arbitrary size or no argument. It returns a single `Msg` or it returns `void`. If a `void` return type is specified, no response message is sent from the server to the client for the given request.
-
-## Internal Representation
+## Msg's
 
 A specification of
 
@@ -74,8 +71,8 @@ in SimpleRPC2's IDL maps to c++ like this
 
 ```
 struct Temp {
-    i64 g[5];
-    i32 d;
+    long g[5];
+    int d;
     char b;
     bool a;
 };
@@ -94,11 +91,35 @@ std::destroy_at(a);
 std::free(memory);
 ```
 
-This works for the sending side. On the receiving side, the bytes represent an object even though by c++ standard specification, it isn't an object. To deal with this issue we can use `std::start_lifetime_ast<T>(buf)`
+This works for the sending side. On the receiving side, the bytes represent an object even though by c++ standard specification, it isn't an object. To deal with this issue we can use `std::start_lifetime_as<T>(buf)`
+
+```
+auto* ptr = std::start_lifetime_as<Temp>(buf);
+```
 
 It should be noted that memory must be aligned properly; use `std::max_align_t` if necessary.
 
-### Encoding and Decoding
+
+## RPC Protocol
+
+An RPC function accepts a single `Msg` argument of arbitrary size or no argument. It returns a single `Msg` or it returns `void`. If a `void` return type is specified, no response message is sent from the server to the client for the given request.
+
+```
+Msg Hello{
+    char[6];
+}
+
+Msg HelloReply{
+    char[6];
+}
+
+func HelloWorld(arg: Hello) -> HelloReply %{
+    ...
+}%
+```
+Where anything in between `%{}%` is copy and pasted as is
+
+## Encoding and Decoding
 
 SimpleRPC2 expects to be used on a little-endian machine. While this may seem limiting, many x86 and Arm systems use little-endian. To enforce little-endian, use
 

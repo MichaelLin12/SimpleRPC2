@@ -24,7 +24,7 @@ The primitive types supported by the IDL are
 | f32   | 4 byte  |
 | f64   | 8 byte  |
 
-`f32` and `f64` are machine-dependent. While there are many formats for floating point numbers, IEEE-754 is by far the most common on modern machines.
+`f32` and `f64` are machine-dependent. While there are many formats for floating point numbers, IEEE-754 is by far the most common on modern machines and is generally what is expected in SimpleRPC2.
 
 ---
 
@@ -34,7 +34,7 @@ SimpleRPC2 does not support pointers as they allow for an unbounded amount of da
 bool[N], char[N], i32[N], i64[N], u32[N], u64[N], f32[N], f64[N]
 ```
 
-where `N` is a nonnegative integer.
+where `N` is a nonnegative real integer.
 
 ---
 
@@ -67,7 +67,7 @@ Msg Temp {
 };
 ```
 
-in SimpleRPC2's IDL maps to c++ like this
+in SimpleRPC2's IDL maps to C++ like this
 
 ```
 struct Temp {
@@ -105,6 +105,7 @@ It should be noted that memory must be aligned properly; use `std::max_align_t` 
 An RPC function accepts a single `Msg` argument of arbitrary size or no argument. It returns a single `Msg` or it returns `void`. If a `void` return type is specified, no response message is sent from the server to the client for the given request.
 
 ```
+
 Msg Hello{
     char[6];
 }
@@ -117,7 +118,7 @@ func HelloWorld(arg: Hello) -> HelloReply %{
     ...
 }%
 ```
-Where anything in between `%{}%` is copy and pasted as is
+Where anything in between `%{}%` is copy and pasted as is.
 
 ## Encoding and Decoding
 
@@ -127,3 +128,49 @@ SimpleRPC2 expects to be used on a little-endian machine. While this may seem li
 static_assert(std::endian::native == std::endian::little)
 ```
 
+when compiling.
+
+SimpleRPC2 aims to be a zero copy RPC protocol (or at least a minimal copy protocol). Therefore, a minimal amount of encoding and decoding should be done. Rather, there should be a heavy reliance on constructing objects within the message buffer through `std::construct_at`, destroying these objects through `std::destroy_at`, and reading them through `std::start_lifetime_as`.
+
+This minimizes the amount of overhead needed be working to eliminate the of unnecessary copies made over the course of a process's lifetime.
+
+Additionally, SimpleRPC2 wants to minimize the usage of memory within the buffer while also minimizing processing time, balancing minimization of processing time with minimization of bandwidth.
+
+One of the ways SimpleRPC2 minimizes processing time is by aiming for a zero copy protocol as described above.
+
+To minimize bandwidth, SimpleRPC2 employs a few strategies. First, it aims to minimize the size of each `Msg`. Take for example,
+
+```
+Msg Temp {
+    bool a;
+    i64 b;
+    bool c;
+    i32 d;
+    char e;
+    i64 f;
+};
+```
+The size of `Temp` as is $1 + 7 + 8 + 1 + 3 + 4 + 1 + 7 + 8 = 40$ bytes. This, however, is not the most memory efficient way to order a `Msg`. Instead, an order of 
+
+```
+Msg Temp {
+    i64 f;
+    i64 b;
+    i32 d;
+    char e;
+    bool a;
+    bool c;
+};
+```
+
+Is the most memory efficient as it minimizes the size of the `Msg` by minimizing the amount of padding needed; $8 + 8 + 4 + 1 + 1 + 1 + 1 = 24$.
+
+In the second example there is only 1 byte of padding while in the first there is 17 bytes of padding. To see how this is done, refer to [Memory layout](memory-layout.md)
+
+Another way to reduce bandwidth is to use a lookup table to relate each function name to a `uint16_t` number. Instead of sending a variable amount of data over the wire, SimpleRPC2 sends 2 bytes of data representing the function name to the server.
+
+**It is unlikely to have more than 2^16 - 1 different functions.**
+
+Overall, this means that the message layout internally consists of a
+
+`std::size_t size` followed by a `std::uint16_t fname` followed by a `Msg`. Correct alignment between these objects should be assumed. 

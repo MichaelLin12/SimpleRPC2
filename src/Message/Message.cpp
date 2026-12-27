@@ -36,7 +36,7 @@ auto Message::cend() const noexcept -> const_iterator
 
 [[nodiscard]] auto Message::size() const noexcept -> size_type
 {
-    return std::bit_cast<size_type>(buffer.data());
+    return *std::start_lifetime_as<size_type>(buffer.data());
 }
 
 [[nodiscard]] auto Message::data() const noexcept -> pointer

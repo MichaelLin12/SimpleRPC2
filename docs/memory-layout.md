@@ -1,5 +1,8 @@
+# Optimizing memory layout
 
 There are muliple ways to ensure that the memory layout of a struct is efficent such that it reduces padding while also maintaining processor performance. We explore a few ways here:
+
+---
 
 Lets say we have the following members
 
@@ -122,3 +125,13 @@ concept isFitForRPC = std::is_trivially_copyable_v<T> && requires(T* a){
 
 static_assert(isFitForRPC<Packet>);
 ```
+---
+
+The above version loosely follows [this article](https://mitra.stanford.edu/kundaje/atwang/gp_mouse/software/boost/boost_1_79_0/libs/mp11/doc/html/simple_cxx11_metaprogramming.html) and some of the ideas it conceives of.
+
+However, this was written back in **c++11** and we are now on **c++23**. Therefore some improvements can be made.
+
+...
+
+---
+Static reflection in the STL exists in c++26. This means that the code can be further modernized to use to leverage the STL rather than relying soley on the ideas drawn up in Boost.

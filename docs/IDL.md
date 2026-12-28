@@ -24,7 +24,23 @@ The primitive types supported by the IDL are
 | f32   | 4 byte  |
 | f64   | 8 byte  |
 
-`f32` and `f64` are machine-dependent. While there are many formats for floating point numbers, IEEE-754 is by far the most common on modern machines and is generally what is expected in SimpleRPC2.
+```
+static_assert(sizeof(bool) == 1);
+static_assert(sizeof(unsigned char) == 1);
+static_assert(sizeof(int32_t) == 4);
+static_assert(sizeof(uint32_t) == 4);
+static_assert(sizeof(uint64_t) == 8);
+static_assert(sizeof(int64_t) == 8);
+static_assert(sizeof(float) == 4);
+static_assert(sizeof(double) == 8);
+```
+
+`f32` and `f64` are machine-dependent. While there are many formats for floating point numbers, IEEE-754 is by far the most common on modern machines and is expected in SimpleRPC2.
+
+```
+static_assert(std::numeric_limits<float>::is_iec559());
+static_assert(std::numeric_limits<double>::is_iec559());
+```
 
 ---
 
@@ -71,9 +87,9 @@ in SimpleRPC2's IDL maps to C++ like this
 
 ```
 struct Temp {
-    long g[5];
-    int d;
-    char b;
+    int64_t g[5];
+    int32_t d;
+    unsigned char b;
     bool a;
 };
 ```

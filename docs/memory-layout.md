@@ -135,3 +135,5 @@ However, this was written back in **c++11** and we are now on **c++23**. Therefo
 
 ---
 Static reflection in the STL exists in c++26. This means that the code can be further modernized to use to leverage the STL rather than relying soley on the ideas drawn up in Boost.
+
+[Magic Get](https://github.com/boostorg/pfr) provides basic reflection syntax and can be combined with metaprogramming to improve serialization.
